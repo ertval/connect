@@ -1,0 +1,10 @@
+# /etc/network/interfaces — DHCP example for machine2 (INT_1, lease from box 192.168.0.1)
+# Install: cp interfaces.dhcp.example /etc/network/interfaces  (adjust enp0s3 to your iface from `ip addr`)
+# Then: dhclient -r enp0s3; dhclient -v enp0s3  (or: ifdown enp0s3 && ifup enp0s3)
+source /etc/network/interfaces.d/*
+
+auto lo
+iface lo inet loopback
+
+auto enp0s3
+iface enp0s3 inet dhcp
